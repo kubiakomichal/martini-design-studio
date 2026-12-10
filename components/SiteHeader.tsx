@@ -6,30 +6,47 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Logo } from './Logo';
 import { ContactValue } from './ContactItems';
-import { categories } from '@/lib/categories';
-import { site } from '@/lib/site';
+import { LangSwitch } from './LangSwitch';
+import { getCategories } from '@/lib/categories';
+import { getSite } from '@/lib/site';
+import { getDict } from '@/lib/dict';
+import { href, pageOf, type Locale } from '@/lib/i18n';
 import type { PhotoKey } from '@/lib/images';
 
 type Key = 'portfolio' | 'about' | 'process' | 'services';
 
-const items: { key: Key; href: string; label: string; preview: PhotoKey; caption: string }[] = [
-  { key: 'portfolio', href: '/portfolio/', label: 'Portfolio', preview: 'kitchen-open-plan', caption: 'House by the Field — Residential' },
-  { key: 'about', href: '/about/', label: 'About Me', preview: 'bathroom-attic', caption: 'Under the Eaves — Individual room' },
-  { key: 'process', href: '/process/', label: 'Design Process', preview: 'kitchen-wall', caption: 'Stage 03 — 3D modelling' },
-  { key: 'services', href: '/services/', label: 'Services & Contact', preview: 'bathroom-brick', caption: 'Brick & Oak Bathroom — Individual room' },
-];
-
-function sectionOf(path: string): Key | null {
-  if (path.startsWith('/portfolio')) return 'portfolio';
-  if (path.startsWith('/about')) return 'about';
-  if (path.startsWith('/process')) return 'process';
-  if (path.startsWith('/services') || path.startsWith('/contact')) return 'services';
-  return null;
+function menuItems(locale: Locale) {
+  const t = getDict(locale);
+  const items: { key: Key; href: string; label: string; preview: PhotoKey; caption: string }[] = [
+    { key: 'portfolio', href: href(locale, 'portfolio'), label: t.nav.portfolio, preview: 'kitchen-open-plan', caption: t.menu.captions.portfolio },
+    { key: 'about', href: href(locale, 'about'), label: t.nav.about, preview: 'bathroom-attic', caption: t.menu.captions.about },
+    { key: 'process', href: href(locale, 'process'), label: t.nav.process, preview: 'kitchen-wall', caption: t.menu.captions.process },
+    { key: 'services', href: href(locale, 'services'), label: t.nav.servicesContact, preview: 'bathroom-brick', caption: t.menu.captions.services },
+  ];
+  return items;
 }
 
-export function SiteHeader({ note, upper = true }: { note?: string; upper?: boolean }) {
+function sectionOf(path: string): Key | null {
+  const page = pageOf(path);
+  if (!page) return null;
+  if ('project' in page) return 'portfolio';
+  switch (page.key) {
+    case 'portfolio': case 'residential': case 'commercial': case 'individual-rooms': return 'portfolio';
+    case 'about': return 'about';
+    case 'process': return 'process';
+    case 'services': case 'contact': return 'services';
+    default: return null;
+  }
+}
+
+export function SiteHeader({ locale, note, upper = true }: { locale: Locale; note?: string; upper?: boolean }) {
   const pathname = usePathname() || '/';
   const current = sectionOf(pathname);
+  const t = getDict(locale);
+  const site = getSite(locale);
+  const categories = getCategories(locale);
+  const items = menuItems(locale);
+  const portfolioHref = href(locale, 'portfolio');
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState<Key>(current ?? 'portfolio');
   const burgerRef = useRef<HTMLButtonElement>(null);
@@ -79,14 +96,15 @@ export function SiteHeader({ note, upper = true }: { note?: string; upper?: bool
   return (
     <>
       <header className="wrap site-header">
-        <Logo />
+        <Logo locale={locale} />
         <div className="header-right">
           {note && <p className={`header-note hide-m ${upper ? 'upper' : ''}`}>{note}</p>}
+          <LangSwitch locale={locale} />
           <button
             ref={burgerRef}
             type="button"
             className="burger"
-            aria-label="Open menu"
+            aria-label={t.menu.open}
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={() => setOpen(true)}
@@ -103,7 +121,7 @@ export function SiteHeader({ note, upper = true }: { note?: string; upper?: bool
         className={`menu ${open ? 'is-open' : ''}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Site menu"
+        aria-label={t.menu.dialog}
         aria-hidden={!open}
         inert={!open}
       >
@@ -124,13 +142,13 @@ export function SiteHeader({ note, upper = true }: { note?: string; upper?: bool
         </div>
         <div className="menu-main">
           <div className="menu-top">
-            <Logo />
-            <button ref={closeRef} type="button" className="close-x" aria-label="Close menu" onClick={() => close()}>
+            <Logo locale={locale} />
+            <button ref={closeRef} type="button" className="close-x" aria-label={t.menu.close} onClick={() => close()}>
               <span />
               <span />
             </button>
           </div>
-          <nav className="menu-nav" aria-label="Main">
+          <nav className="menu-nav" aria-label={t.menu.main}>
             {items.map((item, i) => (
               <div key={item.key} className="stagger">
                 <Link
@@ -146,8 +164,8 @@ export function SiteHeader({ note, upper = true }: { note?: string; upper?: bool
                 </Link>
                 {item.key === 'portfolio' && (
                   <div className="menu-sub">
-                    <Link href="/portfolio/" aria-current={pathname === '/portfolio/' || pathname === '/portfolio' ? 'page' : undefined} onClick={() => close(false)} onFocus={() => setHover('portfolio')}>
-                      All Projects
+                    <Link href={portfolioHref} aria-current={pathname === portfolioHref || pathname + '/' === portfolioHref ? 'page' : undefined} onClick={() => close(false)} onFocus={() => setHover('portfolio')}>
+                      {t.nav.allProjects}
                     </Link>
                     {categories.map((c) => (
                       <Link
@@ -166,12 +184,13 @@ export function SiteHeader({ note, upper = true }: { note?: string; upper?: bool
             ))}
           </nav>
           <div className="menu-foot">
-            <span>{site.location.town} — Poland &amp; abroad</span>
+            <span>{site.location.town} — {site.location.short}</span>
             <ContactValue item={site.phone} />
             <ContactValue item={site.email} />
             <span>
               Instagram <ContactValue item={site.instagram} />
             </span>
+            <LangSwitch locale={locale} className="in-menu" />
           </div>
         </div>
       </div>

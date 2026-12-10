@@ -237,6 +237,17 @@ button { font: inherit; color: inherit; }
 .header-right { display: flex; align-items: center; gap: 48px; padding-top: 4px; }
 .header-note { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-muted); }
 .header-note.upper { font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.lang { display: flex; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; }
+.lang a, .lang .on { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; text-decoration: none; }
+.lang a { color: var(--ink-muted); transition: color 0.3s; }
+.lang a:hover { color: var(--ink); }
+.lang .on { color: var(--ink); }
+.lang .sep { color: var(--ink-muted); opacity: 0.6; }
+.header-right .lang { margin-right: -16px; }
+.menu-foot .lang a { color: var(--on-ink-muted); }
+.menu-foot .lang a:hover, .menu-foot .lang .on { color: var(--on-ink); }
+.menu-foot .lang .sep { color: var(--on-ink-muted); }
+.menu-foot .lang a, .menu-foot .lang .on { min-height: 24px; min-width: 24px; }
 
 .burger {
   display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 8px;
@@ -251,6 +262,7 @@ button { font: inherit; color: inherit; }
   .site-header { padding-top: 24px; padding-bottom: 32px; }
   .logo { font-size: 24px; }
   .burger { gap: 7px; }
+  .header-right { gap: 20px; }
   .burger span:first-child { width: 30px; }
   .burger span:last-child { width: 20px; }
 }

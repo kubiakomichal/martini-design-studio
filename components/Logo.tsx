@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import { href, type Locale } from '@/lib/i18n';
+import { getDict } from '@/lib/dict';
 
-export function Logo({ asLink = true, className = '' }: { asLink?: boolean; className?: string }) {
+export function Logo({ locale, asLink = true, className = '' }: { locale: Locale; asLink?: boolean; className?: string }) {
   const inner = (
     <>
       <span>MARTINI</span>{' '}
@@ -15,9 +17,9 @@ export function Logo({ asLink = true, className = '' }: { asLink?: boolean; clas
       </span>
     );
   return (
-    <Link href="/" className={`logo ${className}`}>
+    <Link href={href(locale, 'home')} className={`logo ${className}`}>
       {inner}
-      <span className="sr-only"> — home</span>
+      <span className="sr-only">{getDict(locale).homeSr}</span>
     </Link>
   );
 }

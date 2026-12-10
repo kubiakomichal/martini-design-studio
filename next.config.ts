@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath: basePath || undefined,
   reactStrictMode: true,
+  // Two languages = two root layouts (app/(pl), app/(en)/en), so the 404 page is app/global-not-found.tsx
+  experimental: { globalNotFound: true },
   images: {
     loader: 'custom',
     loaderFile: './lib/image-loader.ts',

@@ -31,6 +31,25 @@ Text in **[square brackets]** is a placeholder from the approved design that sti
 (phone, email, Instagram, designer name, project locations/areas/years, portrait photo).
 Contact details stay plain text until `href` is filled in, so there are no dead links.
 
+## Languages
+
+Polish is the default language at the root of the site; English lives under `/en/`.
+The PL / EN switch in the header and menu opens the same page in the other language.
+
+| Polish | English |
+| --- | --- |
+| `/` | `/en/` |
+| `/portfolio/`, `/portfolio/mieszkalne/`, `/portfolio/komercyjne/`, `/portfolio/pojedyncze-wnetrza/` | `/en/portfolio/`, `/en/portfolio/residential/` … |
+| `/portfolio/<project>/` | `/en/portfolio/<project>/` |
+| `/o-mnie/`, `/proces/`, `/uslugi/`, `/kontakt/` | `/en/about/`, `/en/process/`, `/en/services/`, `/en/contact/` |
+
+- Every text is written as `{ pl: '…', en: '…' }`: content in `lib/projects.ts`, `lib/process.ts`,
+  `lib/services.ts`, `lib/categories.ts`, `lib/site.ts`; interface texts in `lib/dict.ts`; page-specific
+  texts at the top of `views/*.tsx`; form texts in `components/ContactForm.tsx`.
+- Addresses are defined in `lib/i18n.ts`. Routes: `app/(pl)/…` and `app/(en)/en/…` (thin files that
+  render the shared views in `views/`). Each page has canonical and hreflang links; the sitemap lists both.
+- The Polish copy is written in a gender-neutral first person; adjust wording if you prefer.
+
 ## Adding a project
 
 1. Put the photos (JPG/PNG, ≥ 2000 px wide) in `assets/photos/`, e.g. `loft-living.jpg`.

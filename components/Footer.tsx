@@ -1,24 +1,27 @@
 import Link from 'next/link';
 import { Logo } from './Logo';
 import { ContactValue } from './ContactItems';
-import { site } from '@/lib/site';
+import { getSite } from '@/lib/site';
+import { getDict } from '@/lib/dict';
+import { href, type Locale } from '@/lib/i18n';
 
-const footerNav = [
-  { href: '/portfolio/', label: 'Portfolio' },
-  { href: '/about/', label: 'About Me' },
-  { href: '/process/', label: 'Design Process' },
-  { href: '/services/', label: 'Services' },
-  { href: '/contact/', label: 'Contact' },
-];
-
-export function Footer({ variant = 'default' }: { variant?: 'home' | 'default' | 'compact' }) {
+export function Footer({ locale, variant = 'default' }: { locale: Locale; variant?: 'home' | 'default' | 'compact' }) {
   const year = new Date().getFullYear();
+  const site = getSite(locale);
+  const t = getDict(locale);
+  const footerNav = [
+    { href: href(locale, 'portfolio'), label: t.nav.portfolio },
+    { href: href(locale, 'about'), label: t.nav.about },
+    { href: href(locale, 'process'), label: t.nav.process },
+    { href: href(locale, 'services'), label: t.nav.services },
+    { href: href(locale, 'contact'), label: t.nav.contact },
+  ];
   if (variant === 'compact') {
     return (
       <footer className="site-footer">
         <div className="wrap footer-compact">
-          <Logo />
-          <nav aria-label="Footer">
+          <Logo locale={locale} />
+          <nav aria-label={t.footer.label}>
             {footerNav.slice(0, 4).map((l) => (
               <Link key={l.href} href={l.href}>
                 {l.label}
@@ -35,14 +38,14 @@ export function Footer({ variant = 'default' }: { variant?: 'home' | 'default' |
       <div className="wrap footer-inner">
         {variant === 'home' && (
           <p className="lab eyebrow" style={{ color: 'var(--on-ink-muted)' }}>
-            Start a project
+            {t.footer.start}
           </p>
         )}
-        <Link href="/contact/" className="footer-cta">
-          Let&apos;s create something meaningful.
+        <Link href={href(locale, 'contact')} className="footer-cta">
+          {t.footer.cta}
         </Link>
         <div className="footer-grid">
-          <Logo />
+          <Logo locale={locale} />
           <p>
             {site.location.town}, {site.location.region}
             <br />
@@ -60,7 +63,7 @@ export function Footer({ variant = 'default' }: { variant?: 'home' | 'default' |
           </p>
         </div>
         <div className="footer-bottom">
-          <nav aria-label="Footer">
+          <nav aria-label={t.footer.label}>
             {footerNav.map((l) => (
               <Link key={l.href} href={l.href}>
                 {l.label}

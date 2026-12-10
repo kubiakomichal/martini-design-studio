@@ -23,7 +23,7 @@ export function Pic({ image, ratio, sizes, priority, className = '', style, deco
   if (!isPhoto(image)) {
     return (
       <Tag className={cls} style={frameStyle}>
-        <span className="slot" role="img" aria-label={`Placeholder: ${image.placeholder}`}>
+        <span className="slot" role="img" aria-label={`[${image.placeholder}]`}>
           {image.placeholder}
         </span>
       </Tag>

@@ -1,7 +1,10 @@
 /** Functional layout drawing for "House by the Field" (from the approved design). */
-export function HouseByTheFieldPlan() {
+import type { Locale } from '@/lib/i18n';
+
+export function HouseByTheFieldPlan({ locale }: { locale: Locale }) {
+  const T = (pl: string, en: string) => (locale === 'pl' ? pl : en);
   return (
-    <svg viewBox="0 0 640 440" role="img" aria-label="Functional floor plan of the kitchen, dining and living area">
+    <svg viewBox="0 0 640 440" role="img" aria-label={T('Rzut funkcjonalny kuchni, jadalni i salonu', 'Functional floor plan of the kitchen, dining and living area')}>
       <g fill="none" stroke="#2A2927">
         <rect x="20" y="20" width="600" height="400" strokeWidth="8" />
         <rect x="60" y="14" width="170" height="12" fill="#E4E0DA" stroke="none" />
@@ -42,10 +45,10 @@ export function HouseByTheFieldPlan() {
         <line x1="620" y1="430" x2="620" y2="440" strokeWidth="0.75" />
       </g>
       <g fill="#4F4B46" fontFamily="Quicksand, sans-serif" fontSize="11" fontWeight="600" letterSpacing="1.5">
-        <text x="470" y="132">KITCHEN</text>
-        <text x="282" y="214">DINING</text>
-        <text x="112" y="200">LIVING</text>
-        <text x="300" y="432" fontSize="9" letterSpacing="0.5">[0.00 m]</text>
+        <text x="470" y="132">{T('KUCHNIA', 'KITCHEN')}</text>
+        <text x="282" y="214">{T('JADALNIA', 'DINING')}</text>
+        <text x="112" y="200">{T('SALON', 'LIVING')}</text>
+        <text x="300" y="432" fontSize="9" letterSpacing="0.5">{T('[0,00 m]', '[0.00 m]')}</text>
       </g>
     </svg>
   );

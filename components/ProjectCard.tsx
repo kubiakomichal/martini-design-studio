@@ -3,8 +3,10 @@ import { Pic } from './Pic';
 import { getCategory } from '@/lib/categories';
 import { pad, projectHref, type Project } from '@/lib/projects';
 import type { Picture } from '@/lib/images';
+import type { Locale } from '@/lib/i18n';
 
 interface Props {
+  locale: Locale;
   project: Project;
   index: number;
   ratio?: string;
@@ -21,11 +23,11 @@ interface Props {
 }
 
 export function ProjectCard({
-  project, index, ratio, height, sizes, image, title, showLocation, categoryLabel, priority, className = '', style,
+  locale, project, index, ratio, height, sizes, image, title, showLocation, categoryLabel, priority, className = '', style,
 }: Props) {
-  const cat = getCategory(project.category);
+  const cat = getCategory(project.category, locale);
   return (
-    <Link href={projectHref(project)} className={`proj ${className}`} style={style}>
+    <Link href={projectHref(project, locale)} className={`proj ${className}`} style={style}>
       <Pic image={image ?? project.cover} ratio={ratio} style={height ? { height } : undefined} sizes={sizes} priority={priority} />
       <div className="card-meta">
         <div>

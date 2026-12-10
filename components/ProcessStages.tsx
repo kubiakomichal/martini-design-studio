@@ -1,11 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { stages } from '@/lib/process';
+import { getStages } from '@/lib/process';
+import type { Locale } from '@/lib/i18n';
 import { StageThumb, StageVisual } from './illustrations/ProcessVisuals';
 
 /** Accordion of the five design stages — one stage open at a time. */
-export function ProcessStages() {
+export function ProcessStages({ locale }: { locale: Locale }) {
+  const stages = getStages(locale);
   const [open, setOpen] = useState<number | null>(0);
   return (
     <div className="stages">
@@ -44,7 +46,7 @@ export function ProcessStages() {
             >
               <div>
                 <div className="stage-body g12">
-                  <StageVisual id={s.id} />
+                  <StageVisual id={s.id} locale={locale} />
                   <div className="stage-copy">
                     <p className="lab">{s.label}</p>
                     <p className="body-text">{s.intro}</p>

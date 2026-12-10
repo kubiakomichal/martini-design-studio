@@ -1,5 +1,6 @@
 import { ProjectCard } from './ProjectCard';
 import type { Project } from '@/lib/projects';
+import type { Locale } from '@/lib/i18n';
 
 /**
  * Editorial layout from the approved design. Projects are placed in rows of two
@@ -20,7 +21,7 @@ const rows = [
   ],
 ];
 
-export function PortfolioGrid({ items }: { items: Project[] }) {
+export function PortfolioGrid({ locale, items }: { locale: Locale; items: Project[] }) {
   const pairs: Project[][] = [];
   for (let i = 0; i < items.length; i += 2) pairs.push(items.slice(i, i + 2));
   return (
@@ -33,6 +34,7 @@ export function PortfolioGrid({ items }: { items: Project[] }) {
               const slot = pattern[k];
               return (
                 <ProjectCard
+                  locale={locale}
                   key={p.slug}
                   project={p}
                   index={r * 2 + k + 1}
