@@ -9,7 +9,9 @@
     "start": "npx serve@latest out -l 4321",
     "typecheck": "tsc --noEmit",
     "release:qa": "node scripts/release.mjs qa",
-    "release:production": "node scripts/release.mjs production"
+    "release:production": "node scripts/release.mjs production",
+    "release:pages": "node scripts/pages.mjs",
+    "publish:pages": "node scripts/publish-pages.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",

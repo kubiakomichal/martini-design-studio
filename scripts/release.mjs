@@ -1,8 +1,8 @@
 /**
  * Builds a release package for one environment.
  *
- *   npm run release:qa          → release/martini-qa-<version>.zip (not indexable, QA badge)
- *   npm run release:production  → release/martini-production-<version>.zip
+ *   npm run release:qa          → dist/martini-qa-<version>.zip (not indexable, QA badge)
+ *   npm run release:production  → dist/martini-production-<version>.zip
  *
  * Environment variables are read from .env.<env> (see .env.example) and the shell.
  * The production release refuses to build while [placeholders] remain on the site.
@@ -65,8 +65,8 @@ if (env !== 'production') {
 writeFileSync('out/version.json', JSON.stringify({ name: pkg.name, version: pkg.version, env, builtAt, commit: commit || undefined }, null, 2) + '\n');
 
 // Package
-mkdirSync('release', { recursive: true });
-const zip = `release/martini-${env}-${pkg.version}.zip`;
+mkdirSync('dist', { recursive: true });
+const zip = `dist/martini-${env}-${pkg.version}.zip`;
 rmSync(zip, { force: true });
 execSync(`cd out && zip -qr ../${zip} . -x '.DS_Store'`);
 
