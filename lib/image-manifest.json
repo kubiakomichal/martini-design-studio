@@ -1,0 +1,57 @@
+{
+  "bathroom-attic": {
+    "width": 1833,
+    "height": 2560,
+    "widths": [
+      320,
+      480,
+      640,
+      960,
+      1280,
+      1833
+    ],
+    "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoQABYAPu1iqU2ppaOiMAgBMB2JQBOmUABf4yumAtFcEOhVV6wAAPkaHEJNb+yHyX6Vvsa1zJIf88Le0bnMWJitjNeEnIP5rQMcpHF4riu9B3oi+iXhgiQJLLhKbTrLJqbJC+FYe1zSp4Nqa9gGNBYaAarIqAmYAgMZoBOD0BjOHQAA"
+  },
+  "bathroom-brick": {
+    "width": 2150,
+    "height": 3000,
+    "widths": [
+      320,
+      480,
+      640,
+      960,
+      1280,
+      1920,
+      2150
+    ],
+    "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoQABYAPu1iqU2ppaOiMAgBMB2JYwAAXnzTjwn++60z3LkXoIAA/tk7GiF8X2S5FZ6RcuGCvLK6oGkRWnxdUM6GAdzX1z16eeQFuSkPsX+g+Ll/Ox7gxA1o2CWhIqrWmXr/Mm8vrzJuKGXE7pGBAAAA"
+  },
+  "kitchen-open-plan": {
+    "width": 3000,
+    "height": 2150,
+    "widths": [
+      320,
+      480,
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQAgCdASoQAAsAA4BaJQBOgMWb4Q1d34buBIAA/qmJ19Rj32STyak1UFD5TZlPaTmwmZlfInBaW+pOLmDP2a83eOR6kPGey1fTzp+JD6OpD+T9Lrse1wAA"
+  },
+  "kitchen-wall": {
+    "width": 3000,
+    "height": 2150,
+    "widths": [
+      320,
+      480,
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ],
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAsAA4BaJQBOgB36+Wz/q8AA9mj1LpwE8PJgm3Kb3AWFjWhcqNnvGrHtW18ChOyLRAG+84hqWNzFBQ/P6+oUcBQO41QuajkgcR84PYUUT8AA"
+  }
+}

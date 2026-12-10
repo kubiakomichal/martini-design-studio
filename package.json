@@ -1,0 +1,28 @@
+{
+  "name": "martini-design-studio",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "scripts": {
+    "images": "node scripts/build-images.mjs",
+    "dev": "npm run images && next dev",
+    "build": "npm run images && next build",
+    "start": "npx serve@latest out -l 4321",
+    "typecheck": "tsc --noEmit",
+    "release:qa": "node scripts/release.mjs qa",
+    "release:production": "node scripts/release.mjs production"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/quicksand": "^5.3.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2"
+  }
+}
