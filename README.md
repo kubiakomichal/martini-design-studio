@@ -94,11 +94,10 @@ Any static host works — upload the contents of the release zip (or `out/`).
 
 - **Vercel / Netlify / Cloudflare Pages:** `vercel.json`, `netlify.toml` and `_headers` are included
   (build `npm run build`, output `out`). Set `NEXT_PUBLIC_RELEASE_ENV=qa` on the QA project.
-- **GitHub Pages (QA):** `npm run release:pages` builds the QA site into `release/` for
-  https://kubiakomichal.github.io/martini-design-studio/, then `npm run publish:pages` pushes that folder
-  to the root of a `release` branch (only the built site lives there; `main` keeps the source).
-  One-time setup: repo **Settings → Pages → Deploy from a branch → `release` / `(root)`**.
-  Repeat both commands after every change. The contact form endpoint comes from `.env.qa`
+- **GitHub Pages (QA):** `npm run release:pages` builds the QA site into `docs/` for
+  https://kubiakomichal.github.io/martini-design-studio/; commit and push `docs/` to `main`.
+  One-time setup: repo **Settings → Pages → Deploy from a branch → `main` / `/docs`**.
+  Repeat after every change. The contact form endpoint comes from `.env.qa`
   (`NEXT_PUBLIC_CONTACT_ENDPOINT`). Pages on a private repo needs a paid GitHub plan.
 - **Shared Apache hosting (home.pl, nazwa.pl, cyber_Folks…):** unzip into `public_html`; the
   included `.htaccess` handles HTTPS, trailing slashes, 404 page, caching and security headers.

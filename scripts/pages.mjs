@@ -1,11 +1,11 @@
 /**
- * Builds the QA site into release/ for GitHub Pages; `npm run publish:pages` pushes it to the `release` branch.
+ * Builds the QA site into docs/ for GitHub Pages (Settings → Pages → main / docs). Commit and push docs/ afterwards.
  *
  *   npm run release:pages
  *
  * Defaults to https://kubiakomichal.github.io/martini-design-studio/ — override with
  * PAGES_SITE_URL and PAGES_BASE_PATH (use an empty base path for a custom domain).
- * Then run `npm run publish:pages`.
+ * Then commit and push docs/ to main.
  */
 import { execSync } from 'node:child_process';
 import { cpSync, rmSync, writeFileSync } from 'node:fs';
@@ -18,8 +18,8 @@ const env = {
 
 execSync('node scripts/release.mjs qa', { stdio: 'inherit', env });
 
-rmSync('release', { recursive: true, force: true });
-cpSync('out', 'release', { recursive: true });
+rmSync('docs', { recursive: true, force: true });
+cpSync('out', 'docs', { recursive: true });
 // Without this file GitHub runs Jekyll, which drops the _next/ folder and breaks the site.
-writeFileSync('release/.nojekyll', '');
-console.log(`\n✓ release/ ready for ${env.NEXT_PUBLIC_SITE_URL}${env.NEXT_PUBLIC_BASE_PATH}/ — now run: npm run publish:pages`);
+writeFileSync('docs/.nojekyll', '');
+console.log(`\n✓ docs/ ready for ${env.NEXT_PUBLIC_SITE_URL}${env.NEXT_PUBLIC_BASE_PATH}/ — commit and push it to main`);

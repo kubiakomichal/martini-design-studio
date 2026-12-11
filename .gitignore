@@ -5,7 +5,6 @@ next-env.d.ts
 *.tsbuildinfo
 .env*.local
 dist
-release
 .env.qa
 .env.production
 
