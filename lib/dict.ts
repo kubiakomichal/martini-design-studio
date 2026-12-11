@@ -90,6 +90,13 @@ const dict = {
     photo: { pl: 'zdjęcie', en: 'photo' },
     space: { pl: 'Przestrzeń', en: 'The space' },
     images: { pl: 'Zdjęcia projektu', en: 'Project images' },
+    lightbox: {
+      open: { pl: 'Powiększ zdjęcie', en: 'Enlarge photo' },
+      close: { pl: 'Zamknij podgląd', en: 'Close preview' },
+      prev: { pl: 'Poprzednie zdjęcie', en: 'Previous photo' },
+      next: { pl: 'Następne zdjęcie', en: 'Next photo' },
+      dialog: { pl: 'Podgląd zdjęcia', en: 'Photo preview' },
+    },
     materials: { pl: 'Materiały', en: 'Materials' },
     back: { pl: '← Wszystkie projekty', en: '← All projects' },
     prev: { pl: 'Poprzedni:', en: 'Previous:' },

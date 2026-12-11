@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Footer } from '@/components/Footer';
 import { Pic } from '@/components/Pic';
+import { Lightbox } from '@/components/Lightbox';
 import { drawings } from '@/components/illustrations/FloorPlan';
 import { getCategory } from '@/lib/categories';
 import { getProject, neighbours, projectHref, projectSlugs, type GalleryImage } from '@/lib/projects';
@@ -64,6 +65,7 @@ export async function ProjectView({ params, locale }: { params: Promise<{ slug: 
     <>
       <SiteHeader locale={locale} note={d.notes.portfolio} />
       <main id="main">
+        <Lightbox labels={t.lightbox}>
         <article>
           <section className="wrap">
             <p className="crumbs">
@@ -80,7 +82,7 @@ export async function ProjectView({ params, locale }: { params: Promise<{ slug: 
             </dl>
           </section>
 
-          <Pic image={p.cover} className="hero-img" sizes="100vw" priority />
+          <Pic image={p.cover} className="hero-img" sizes="100vw" priority zoom zoomLabel={t.lightbox.open} />
 
           <section className="wrap pj-section">
             <div className="g12">
@@ -109,7 +111,7 @@ export async function ProjectView({ params, locale }: { params: Promise<{ slug: 
                       key={k}
                       style={{ gridColumn: col, gridRow: 1, marginTop: !first && pair.length > 1 ? 'clamp(64px, 8.3vw, 120px)' : 0 }}
                     >
-                      <Pic image={g.image} ratio={pair.length === 1 ? '3 / 2' : first ? '4 / 3' : '3 / 4'} sizes="(max-width: 820px) 100vw, 56vw" />
+                      <Pic image={g.image} ratio={pair.length === 1 ? '3 / 2' : first ? '4 / 3' : '3 / 4'} sizes="(max-width: 820px) 100vw, 56vw" zoom zoomLabel={t.lightbox.open} />
                       {g.caption && <figcaption className="cap">{g.caption}</figcaption>}
                     </figure>
                   );
@@ -153,13 +155,14 @@ export async function ProjectView({ params, locale }: { params: Promise<{ slug: 
 
           {wide.map((g, i) => (
             <figure key={i}>
-              <Pic image={g.image} className="hero-img secondary" sizes="100vw" />
+              <Pic image={g.image} className="hero-img secondary" sizes="100vw" zoom zoomLabel={t.lightbox.open} />
               {g.caption && (
                 <figcaption className="wrap cap">{g.caption}</figcaption>
               )}
             </figure>
           ))}
         </article>
+        </Lightbox>
 
         <nav className="wrap" style={{ marginTop: 'clamp(96px, 11vw, 160px)' }} aria-label={t.moreProjects}>
           <div className="pj-nav-top">

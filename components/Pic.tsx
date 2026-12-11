@@ -14,10 +14,13 @@ interface Props {
   reveal?: boolean;
   /** Render the frame as a span (inside buttons / inline content) */
   as?: 'div' | 'span';
+  /** Opens the photo in the preview viewer (needs an enclosing <Lightbox>) */
+  zoom?: boolean;
+  zoomLabel?: string;
 }
 
 /** Framed, cropped photo (or a clearly marked placeholder slot) */
-export function Pic({ image, ratio, sizes, priority, className = '', style, decorative, reveal = true, as: Tag = 'div' }: Props) {
+export function Pic({ image, ratio, sizes, priority, className = '', style, decorative, reveal = true, as: Tag = 'div', zoom, zoomLabel }: Props) {
   const frameStyle: React.CSSProperties = { ...(ratio ? { aspectRatio: ratio } : {}), ...style };
   const cls = `ph ${reveal && !priority ? 'reveal' : ''} ${className}`;
   if (!isPhoto(image)) {
@@ -30,8 +33,11 @@ export function Pic({ image, ratio, sizes, priority, className = '', style, deco
     );
   }
   const meta = photo(image.src);
+  const zoomProps = zoom
+    ? { 'data-zoom': image.src, 'data-alt': image.alt, role: 'button', tabIndex: 0, 'aria-label': zoomLabel ? `${zoomLabel}: ${image.alt}` : image.alt }
+    : {};
   return (
-    <Tag className={cls} style={frameStyle}>
+    <Tag className={`${cls} ${zoom ? 'zoomable' : ''}`} style={frameStyle} {...zoomProps}>
       <Image
         src={image.src}
         alt={decorative ? '' : image.alt}
